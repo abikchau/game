@@ -1,0 +1,213 @@
+
+/* Main application layout */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Game heading */
+.header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.header h1 {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: 8px;
+  margin-bottom: 8px;
+}
+
+.header p {
+  color: #a0a0a0;
+  font-size: 14px;
+}
+
+/* Main game board */
+.game-board {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  align-items: center;
+  margin: 20px auto 30px;
+}
+
+/* Each row contains five tiles */
+.row {
+  display: flex;
+  gap: 7px;
+}
+
+/* Individual letter tiles */
+.tile {
+  width: 58px;
+  height: 58px;
+  border: 2px solid #3a3a3c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: white;
+  background-color: #121213;
+  transition: background-color 0.2s ease;
+}
+
+/* Correct letter and position */
+.tile.correct,
+.key.correct {
+  background-color: #538d4e;
+  border-color: #538d4e;
+  color: white;
+}
+
+/* Letter exists in another position */
+.tile.present,
+.key.present {
+  background-color: #b59f3b;
+  border-color: #b59f3b;
+  color: white;
+}
+
+/* Letter does not exist in the solution */
+.tile.absent,
+.key.absent {
+  background-color: #3a3a3c;
+  border-color: #3a3a3c;
+  color: white;
+}
+
+/* On-screen keyboard */
+.keyboard {
+  width: 100%;
+  max-width: 510px;
+  margin: 20px auto;
+}
+
+.keyboard-row {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+/* Keyboard buttons */
+.key {
+  height: 55px;
+  min-width: 35px;
+  flex: 1;
+  border: none;
+  border-radius: 5px;
+  background-color: #818384;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.key:hover {
+  opacity: 0.8;
+}
+
+/* Enter and Backspace buttons */
+.special-key {
+  flex: 1.5;
+  font-size: 11px;
+}
+
+/* Game over modal background */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+/* Modal box */
+.modal {
+  background-color: #252526;
+  color: white;
+  padding: 35px;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 400px;
+  width: 100%;
+  border: 1px solid #555;
+}
+
+.modal h2 {
+  margin-bottom: 15px;
+  font-size: 25px;
+}
+
+.modal h3 {
+  margin: 20px 0;
+  color: #6aaa64;
+  letter-spacing: 2px;
+}
+
+/* Restart button */
+.restart-button {
+  background-color: #538d4e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 25px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.restart-button:hover {
+  background-color: #43763e;
+}
+
+/* Footer */
+footer {
+  margin-top: auto;
+  padding-top: 25px;
+  color: #777;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Responsive layout for mobile screens */
+@media (max-width: 480px) {
+
+  .tile {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+  }
+
+  .row {
+    gap: 5px;
+  }
+
+  .game-board {
+    gap: 6px;
+  }
+
+  .key {
+    height: 48px;
+    min-width: 0;
+    font-size: 12px;
+  }
+
+  .special-key {
+    font-size: 9px;
+  }
+
+  .header h1 {
+    font-size: 34px;
+  }
+}

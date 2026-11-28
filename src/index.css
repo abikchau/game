@@ -1,0 +1,27 @@
+
+/* Remove default browser spacing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Main page styling */
+body {
+  background-color: #121213;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Prevent unwanted horizontal scrolling */
+html,
+body,
+#root {
+  min-height: 100%;
+  width: 100%;
+}
+
+/* Use consistent button font */
+button {
+  font-family: inherit;
+}
